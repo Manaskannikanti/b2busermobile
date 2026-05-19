@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entomo Dashboard (Mobile View)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@400;700&family=Arimo:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="mobile.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="light-theme">
+    <header class="header">
+        <div class="logo-container">
+            <img src="assets/entomo_logo.png" alt="entomo logo" class="main-logo-img">
+        </div>
+        <div class="header-right">
+            <button class="icon-btn" aria-label="Announcements">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 11 18-5v12L3 14v-3z" />
+                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                </svg>
+            </button>
+            <button class="icon-btn" aria-label="Notifications">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="notif-badge">3</span>
+            </button>
+            <div class="settings-menu-wrap">
+                <button class="icon-btn" aria-label="Settings" id="settings-btn">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                </button>
+                <div class="settings-dropdown" id="settings-dropdown">
+                    <div class="dropdown-item theme-option">
+                        <span class="item-label">Theme</span>
+                        <div class="theme-toggle-wrapper">
+                            <label class="premium-theme-switch">
+                                <input class="theme-checkbox" id="theme-toggle-checkbox" type="checkbox" />
+                                <div class="theme-slider"></div>
+                                <svg viewBox="0 0 24 24" class="theme-icon sun-icon">
+                                    <path d="M12,17c-2.76,0-5-2.24-5-5s2.24-5,5-5,5,2.24,5,5-2.24,5-5,5ZM13,0h-2V5h2V0Zm0,19h-2v5h2v-5ZM5,11H0v2H5v-2Zm19,0h-5v2h5v-2Zm-2.81-6.78l-1.41-1.41-3.54,3.54,1.41,1.41,3.54-3.54ZM7.76,17.66l-1.41-1.41-3.54,3.54,1.41,1.41,3.54-3.54Zm0-11.31l-3.54-3.54-1.41,1.41,3.54,3.54,1.41-1.41Zm13.44,13.44l-3.54-3.54-1.41,1.41,3.54,3.54,1.41-1.41Z" />
+                                </svg>
+                                <svg viewBox="0 0 24 24" class="theme-icon moon-icon">
+                                    <path d="M12.009,24A12.067,12.067,0,0,1,.075,10.725,12.121,12.121,0,0,1,10.1.152a13,13,0,0,1,5.03.206,2.5,2.5,0,0,1,1.8,1.8,2.47,2.47,0,0,1-.7,2.425c-4.559,4.168-4.165,10.645.807,14.412h0a2.5,2.5,0,0,1-.7,4.319A13.875,13.875,0,0,1,12.009,24Zm.074-22a10.776,10.776,0,0,0-1.675.127,10.1,10.1,0,0,0-8.344,8.8A9.928,9.928,0,0,0,4.581,18.7a10.473,10.473,0,0,0,11.093,2.734.5.5,0,0,0,.138-.856h0C9.883,16.1,9.417,8.087,14.865,3.124a.459.459,0,0,0,.127-.465.491.491,0,0,0-.356-.362A10.68,10.68,0,0,0,12.083,2ZM20.5,12a1,1,0,0,1-.97-.757l-.358-1.43L17.74,9.428a1,1,0,0,1,.035-1.94l1.4-.325.351-1.406a1,1,0,0,1,1.94,0l.355,1.418,1.418.355a1,1,0,0,1,0,1.94l-1.418.355-.355,1.418A1,1,0,0,1,20.5,12ZM16,14a1,1,0,0,0,2,0A1,1,0,0,0,16,14Zm6,4a1,1,0,0,0,2,0A1,1,0,0,0,22,18Z" />
+                                </svg>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="user-profile">
+                <div class="avatar-wrap">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&auto=format&fit=crop"
+                        alt="Sarah Ahmed" class="avatar">
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Sarah Ahmed</span>
+                    <span class="user-role">Senior UX Designer</span>
+                </div>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Bottom Tab Dock Navigation Bar -->
+        <nav class="sidebar">
+            <div class="sidebar-group">
+                <button class="nav-btn active" aria-label="Home">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#6B7280" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <polyline points="9 22 9 12 15 12 15 22" stroke="#6B7280" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button class="nav-btn" aria-label="Analytics">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <line x1="18" y1="20" x2="18" y2="10" stroke="#6B7280" stroke-width="2"
+                            stroke-linecap="round" />
+                        <line x1="12" y1="20" x2="12" y2="4" stroke="#6B7280" stroke-width="2" stroke-linecap="round" />
+                        <line x1="6" y1="20" x2="6" y2="14" stroke="#6B7280" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button class="nav-btn" aria-label="Share">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="18" cy="5" r="2.5" stroke="#6B7280" stroke-width="1.8" />
+                        <circle cx="6" cy="12" r="2.5" stroke="#6B7280" stroke-width="1.8" />
+                        <circle cx="18" cy="19" r="2.5" stroke="#6B7280" stroke-width="1.8" />
+                        <line x1="8.4" y1="13.4" x2="15.6" y2="17.6" stroke="#6B7280" stroke-width="1.8"
+                            stroke-linecap="round" />
+                        <line x1="15.6" y1="6.4" x2="8.4" y2="10.6" stroke="#6B7280" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button class="nav-btn" aria-label="Security">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="5" y="11" width="14" height="10" rx="2" stroke="#6B7280" stroke-width="1.8" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button class="nav-btn" aria-label="Info">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="9" stroke="#6B7280" stroke-width="1.8" />
+                        <line x1="12" y1="8" x2="12" y2="12" stroke="#6B7280" stroke-width="1.8"
+                            stroke-linecap="round" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" stroke="#6B7280" stroke-width="2.4"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-group sidebar-group--bottom">
+                <button class="nav-btn" aria-label="Location">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C8.69 2 6 4.69 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.31-2.69-6-6-6z" stroke="#6B7280"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="12" cy="8" r="2" stroke="#6B7280" stroke-width="1.8" />
+                    </svg>
+                </button>
+                <button class="nav-btn" aria-label="Transfer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 16V4m0 0L3 8m4-4l4 4" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M17 8v12m0 0l4-4m-4 4l-4-4" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button class="nav-btn nav-btn--workwise" aria-label="Workwise"
+                    onclick="window.location.href='Worwiselandingdraft-main/Worwiselandingdraft-main/wwland-main/index.html'">
+                    <img src="assets/workwise image.png" alt="Workwise" width="30" height="30"
+                        style="display:block; object-fit:contain;" />
+                </button>
+            </div>
+        </nav>
+
+        <!-- Greeting & Search Main Canvas (Top focused column) -->
+        <main class="main-content">
+            <div class="hero-section">
+                <p class="greeting">Good Morning, Sarah</p>
+                <h2 class="main-heading">What do you want to do <span class="accent-text">today</span>?</h2>
+
+                <div class="search-container">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" placeholder="" class="search-input" id="search-input">
+                    
+                    <!-- 3D Rotating Placeholder -->
+                    <div class="placeholder-rotator" id="placeholder-rotator">
+                        <span class="rotate-text">Search for skills</span>
+                    </div>
+
+                    <div class="search-shortcut">⌘ K</div>
+
+                    <!-- Search Results Dropdown -->
+                    <div class="search-results" id="search-results">
+                        <p class="results-meta">Showing results for "skills"</p>
+                        <div class="results-list">
+                            <div class="result-item highlight">
+                                <div class="result-text">
+                                     <h4>My Skill Portfolio</h4>
+                                    <p>View your mapped and validated skills</p>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-text">
+                                     <h4>Current Role Skills</h4>
+                                    <p>Review differences between self and manager ratings</p>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-text">
+                                    <h4>Role Health</h4>
+                                    <p>See how skills are affecting alignment</p>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-text">
+                                    <h4>IDP Plan</h4>
+                                    <p>See development actions linked to flagged gaps</p>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-text">
+                                    <h4>My Learnings</h4>
+                                    <p>Track active learning journeys</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-separator"></div>
+            </div>
+
+            <!-- Aesthetic Glassmorphic Sliding Tab Bar Selection -->
+            <div class="tab-bar-container">
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="tab-for-you">For You</button>
+                    <button class="tab-btn" data-tab="tab-to-do">To Do <span class="tab-badge">4</span></button>
+                    <button class="tab-btn" data-tab="tab-my-space">My Space</button>
+                    <div class="tab-indicator"></div>
+                </div>
+            </div>
+
+            <!-- Tab 1 Panel: For You (Vertical Feed of Premium Agent Cards) -->
+            <div class="tab-panel active" id="tab-for-you">
+                <!-- Goalforge Agent Card -->
+                <div class="premium-card" id="compliance-agent-card">
+                    <div class="card-tag">PICKUP WHERE YOU LEFT</div>
+                    
+                    <div class="pc-body" style="gap: 6px; margin-top: 0;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-top: 2px; margin-bottom: 2px;">
+                            <img src="assets/agents/compliance-agent.png" alt="Goalforge Agent" class="agent-card-avatar">
+                            <h3 style="font-family: var(--space); font-size: 15px; font-weight: 800; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">GOALFORGE</h3>
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-top: 8px;">
+                            Your goals for Performance Program 2024 are pending. I can help you create them.
+                        </p>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; display: flex; justify-content: flex-start;">
+                        <a href="#" class="card-action-link" style="margin-top: 0;">Create Goals <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Learning & Skill Growth Card -->
+                <div class="premium-card">
+                    <div class="card-tag">LEARNING & SKILL</div>
+                    <div class="pc-body">
+                        <div class="card-editorial-quote">
+                            You are <span>65%</span> through <strong class="highlight-text">AI Product Management</strong>.
+                        </div>
+                        <div class="card-meta-strip">
+                            <div class="meta-item">
+                                <i data-lucide="trending-up" style="color: var(--accent-blue);"></i>
+                                <span>+42% Market Demand</span>
+                            </div>
+                            <span class="meta-separator">/</span>
+                            <div class="meta-item">
+                                <span>Next: Pricing Strategy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="card-action-link">
+                        Resume Learning Journey <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Workforce Market Intelligence Card -->
+                <div class="premium-card">
+                    <div class="card-tag">WHAT'S GROWING AROUND YOU</div>
+                    <div class="pc-body">
+                        <div class="market-data-grid">
+                            <div class="mdg-row">
+                                <div class="mdg-cell">
+                                    <span class="mdg-lbl">Market Growth</span>
+                                    <span class="mdg-val highlight-green">+142%</span>
+                                </div>
+                                <div class="mdg-cell">
+                                    <span class="mdg-lbl">Trending Tech</span>
+                                    <span class="mdg-val">Generative AI</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mdg-row-divider"></div>
+                            
+                            <div class="mdg-row">
+                                <div class="mdg-cell">
+                                    <span class="mdg-lbl">Open Roles</span>
+                                    <span class="mdg-val">2.4M</span>
+                                </div>
+                                <div class="mdg-cell">
+                                    <span class="mdg-lbl">Target Skill</span>
+                                    <span class="mdg-val">PyTorch</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; display: flex; justify-content: flex-start;">
+                        <a href="#" class="card-action-link" style="margin-top: 0;">Explore Hot Skills <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Pulse 360 Agent Card -->
+                <div class="premium-card" id="pulse-agent-card">
+                    <div class="card-tag">TOP PRIORITY</div>
+                    
+                    <div class="pc-body" style="gap: 6px; margin-top: 0;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-top: 2px; margin-bottom: 2px;">
+                            <img src="assets/agents/pulse-agent.png" alt="Pulse 360 Agent" class="agent-card-avatar">
+                            <h3 style="font-family: var(--space); font-size: 15px; font-weight: 800; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">PULSE 360</h3>
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-top: 8px;">
+                            Your 360 Feedback review cycle is now open. I can help you nominate peers.
+                        </p>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; display: flex; justify-content: flex-start;">
+                        <a href="#" class="card-action-link" style="margin-top: 0;">Nominate Peers <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Opportunity Marketplace Card -->
+                <div class="premium-card">
+                    <div class="card-tag">GIGS & PROJECT MATCHES</div>
+                    <div class="pc-body">
+                        <h3 class="op-title">Cloud Infrastructure Migration</h3>
+                        <div class="op-meta-strip">
+                            <span class="op-badge">3 Matches</span>
+                            <span class="op-sep">/</span>
+                            <span>20% Max Allocation</span>
+                            <span class="op-sep">/</span>
+                            <span>AWS Arch</span>
+                        </div>
+                    </div>
+                    
+                    <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; display: flex; justify-content: flex-start;">
+                        <a href="#" class="card-action-link" style="margin-top: 0;">Explore Opportunities <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2 Panel: To Do (Expanded Vertical Checklist Feed) -->
+            <div class="tab-panel" id="tab-to-do">
+                <!-- Card 1 -->
+                <div class="todo-card">
+                    <div class="card-header">
+                        <span class="dot pink"></span>
+                        <span class="card-date">24 Oct 2025, 12:20 PM</span>
+                    </div>
+                    <p class="card-content">Update Your Performance for <strong>Performance Program 2024(1)</strong></p>
+                    <button class="card-action-btn">Update Performance</button>
+                </div>
+                <!-- Card 2 -->
+                <div class="todo-card">
+                    <div class="card-header">
+                        <span class="dot blue"></span>
+                        <span class="card-date">30 Jun 2025, 11:59 AM</span>
+                    </div>
+                    <p class="card-content">Create goals for <strong>Performance Program 2024</strong> cycle.</p>
+                    <button class="card-action-btn">Create Goal Sheet</button>
+                </div>
+                <!-- Card 3 -->
+                <div class="todo-card">
+                    <div class="card-header">
+                        <span class="dot purple"></span>
+                        <span class="card-date">15 Nov 2025</span>
+                    </div>
+                    <p class="card-content">Your <strong>360 Feedback</strong> review cycle is now open.</p>
+                    <button class="card-action-btn">Nominate Peers</button>
+                </div>
+                <!-- Card 4 -->
+                <div class="todo-card">
+                    <div class="card-header">
+                        <span class="dot cyan"></span>
+                        <span class="card-date">05 Jan 2026</span>
+                    </div>
+                    <p class="card-content">Align your <strong>2026 Q1 OKRs</strong> with department goals.</p>
+                    <button class="card-action-btn">Align OKRs</button>
+                </div>
+            </div>
+
+            <!-- Tab 3 Panel: My Space (Personal Space Dashboard Widgets) -->
+            <div class="tab-panel" id="tab-my-space">
+                <!-- Leave & Attendance Card -->
+                <section class="widget" id="leave-attendance">
+                    <div class="widget-header">
+                        <h3>LEAVE & ATTENDANCE</h3>
+                    </div>
+                    <div class="pc-body">
+                        <div class="pc-hero-number">
+                            <span class="num">12</span>
+                            <span class="unit">Days</span>
+                        </div>
+                        <p class="pc-sub-label">Annual Leave Balance</p>
+                        
+                        <div class="pc-timeline">
+                            <div class="pc-tl-item">
+                                <div class="pc-tl-dot"></div>
+                                <div class="pc-tl-content">
+                                    <span class="tl-title">Upcoming Holiday</span>
+                                    <span class="tl-date">May 25 (Memorial Day)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="card-action-btn" style="margin-top: 16px;">Apply Leave</button>
+                </section>
+
+                <!-- Pay, Benefits & Rewards Card -->
+                <section class="widget" id="pay-rewards">
+                    <div class="widget-header">
+                        <h3>PAY, BENEFITS & REWARDS</h3>
+                    </div>
+                    <div class="pc-body">
+                        <div class="financial-stub">
+                            <div class="stub-col main-val">
+                                <span class="stub-lbl">Net Estimate</span>
+                                <h2 class="stub-amount">$12,450</h2>
+                            </div>
+                            <div class="stub-divider"></div>
+                            <div class="stub-col date-val">
+                                <div style="display: flex; align-items: center; gap: 6px; justify-content: center; width: 100%;">
+                                    <span class="stub-lbl">Arrival Date</span>
+                                    <div class="stub-barcode" style="display: flex; gap: 1.5px; height: 9px; opacity: 0.5;">
+                                        <span style="width: 2px; height: 100%; background: var(--text-muted);"></span>
+                                        <span style="width: 1px; height: 100%; background: var(--text-muted);"></span>
+                                        <span style="width: 3px; height: 100%; background: var(--text-muted);"></span>
+                                        <span style="width: 1px; height: 100%; background: var(--text-muted);"></span>
+                                        <span style="width: 2px; height: 100%; background: var(--text-muted);"></span>
+                                    </div>
+                                </div>
+                                <h3 class="stub-date">May 30</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="card-action-btn" style="margin-top: 16px;">View Payslip</button>
+                </section>
+
+                <!-- Project Transition & Compliance Card -->
+                <section class="widget" id="project-transition">
+                    <div class="widget-header">
+                        <h3>PROJECT TRANSITION</h3>
+                    </div>
+                    <div class="pc-body">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; margin-top: 4px;">
+                            <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">Apollo Core</span>
+                            <i data-lucide="arrow-right" style="width: 14px; height: 14px; color: var(--accent-blue); opacity: 0.8;"></i>
+                            <span style="font-size: 14px; font-weight: 800; color: var(--text-primary);">Project Nexus</span>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; border-top: 1px dashed var(--border); padding-top: 16px;">
+                            <span style="font-size: 9px; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.5px;">Pending Prerequisite</span>
+                            <span style="font-size: 12px; font-weight: 800; color: var(--text-primary);">Security & Data Privacy v4</span>
+                            <p style="font-size: 11px; color: var(--text-secondary); line-height: 1.4; margin: 0; max-width: 220px;">
+                                Complete course before starting on <strong>June 1</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <button class="card-action-btn" style="margin-top: 16px;">Start Learning</button>
+                </section>
+
+                <!-- Performance Score Widget -->
+                <section class="widget" id="perf-score">
+                    <div class="widget-header">
+                        <h3>PERFORMANCE SCORE</h3>
+                    </div>
+                    <div class="perf-stats">
+                        <div class="perf-main">
+                            <span class="perf-value">3.8</span>
+                            <div class="perf-trend">
+                                <i data-lucide="arrow-up"></i>
+                                <span>12%</span>
+                            </div>
+                        </div>
+                        <div class="perf-progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Health Grid Widgets -->
+                <div class="health-grid">
+                    <section class="widget small">
+                        <p class="small-label">ROLE HEALTH</p>
+                        <div class="circular-progress">
+                            <svg viewBox="0 0 36 36" class="circular-chart pink">
+                                <path class="circle-bg"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="82, 100"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <span class="progress-text">82</span>
+                        </div>
+                    </section>
+                    <section class="widget small">
+                        <p class="small-label">360 HEALTH</p>
+                        <div class="bar-chart">
+                            <div class="bar" style="height: 40%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                            <div class="bar" style="height: 55%"></div>
+                            <div class="bar active" style="height: 90%"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // --- MOBILE DYNAMIC TAB SWITCHING ---
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        const tabIndicator = document.querySelector('.tab-indicator');
+
+        function updateTabIndicator(activeBtn) {
+            if (!tabIndicator || !activeBtn) return;
+            tabIndicator.style.setProperty('width', `${activeBtn.offsetWidth}px`, 'important');
+            tabIndicator.style.setProperty('left', `${activeBtn.offsetLeft}px`, 'important');
+        }
+
+        function switchTab(targetTabId) {
+            tabPanels.forEach(panel => {
+                if (panel.id === targetTabId) {
+                    panel.classList.add('active');
+                    panel.style.setProperty('display', 'flex', 'important');
+                } else {
+                    panel.classList.remove('active');
+                    panel.style.setProperty('display', 'none', 'important');
+                }
+            });
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTabId = btn.getAttribute('data-tab');
+                
+                // Toggle active buttons
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Switch Panels
+                switchTab(targetTabId);
+
+                // Update sliding background indicator
+                updateTabIndicator(btn);
+            });
+        });
+
+        // Initialize state on load
+        window.addEventListener('load', () => {
+            const activeBtn = document.querySelector('.tab-btn.active');
+            if (activeBtn) {
+                updateTabIndicator(activeBtn);
+                const targetTabId = activeBtn.getAttribute('data-tab');
+                switchTab(targetTabId);
+            }
+        });
+        
+        // Handle window resizing
+        window.addEventListener('resize', () => {
+            const activeBtn = document.querySelector('.tab-btn.active');
+            if (activeBtn) updateTabIndicator(activeBtn);
+        });
+
+        // --- 3D FLIPPING SEARCH PLACEHOLDER ---
+        const searchInput = document.getElementById('search-input');
+        const rotator = document.getElementById('placeholder-rotator');
+        const phrases = [
+            "Search for skills",
+            "Search for my career profile",
+            "Search for my IDP",
+            "Search for my learnings"
+        ];
+        
+        let phraseIndex = 0;
+
+        function rotateText() {
+            if (!rotator || !searchInput) return;
+            
+            rotator.classList.add('flipping');
+            
+            setTimeout(() => {
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                rotator.innerHTML = `<span class="rotate-text">${phrases[phraseIndex]}</span>`;
+                rotator.classList.remove('flipping');
+            }, 600);
+            
+            setTimeout(rotateText, 3500);
+        }
+
+        function updateRotatorVisibility() {
+            if (searchInput.value.length > 0 || document.activeElement === searchInput) {
+                rotator.style.opacity = '0';
+                rotator.style.visibility = 'hidden';
+            } else {
+                rotator.style.opacity = '1';
+                rotator.style.visibility = 'visible';
+            }
+        }
+
+        searchInput.addEventListener('input', updateRotatorVisibility);
+        searchInput.addEventListener('focus', updateRotatorVisibility);
+        searchInput.addEventListener('blur', updateRotatorVisibility);
+
+        setTimeout(rotateText, 2000);
+
+        // --- SEARCH LOGIC ---
+        const searchResults = document.getElementById('search-results');
+
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            if (val === 'skills' || val === 'skill') {
+                searchResults.classList.add('active');
+            } else {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // --- SETTINGS DROPDOWN & THEME TOGGLE ---
+        const settingsBtn = document.getElementById('settings-btn');
+        const settingsDropdown = document.getElementById('settings-dropdown');
+        const themeToggle = document.getElementById('theme-toggle-checkbox');
+
+        settingsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            settingsDropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!settingsDropdown.contains(e.target) && !settingsBtn.contains(e.target)) {
+                settingsDropdown.classList.remove('active');
+            }
+        });
+
+        settingsDropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        themeToggle.addEventListener('change', () => {
+            if (themeToggle.checked) {
+                document.body.classList.remove('light-theme');
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-theme');
+                document.body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            themeToggle.checked = true;
+            document.body.classList.remove('light-theme');
+            document.body.classList.add('dark-theme');
+        } else {
+            themeToggle.checked = false;
+            document.body.classList.remove('dark-theme');
+            document.body.classList.add('light-theme');
+        }
+
+        // --- FLOATING COPILOT CHAT TOGGLE ---
+        const chatFab = document.getElementById('copilot-chat-fab');
+        const chatWindow = document.getElementById('copilot-chat-window');
+        const chatCloseBtn = document.getElementById('copilot-chat-close-btn');
+
+        chatFab.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chatWindow.classList.toggle('active');
+        });
+
+        chatCloseBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chatWindow.classList.remove('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!chatWindow.contains(e.target) && !chatFab.contains(e.target)) {
+                chatWindow.classList.remove('active');
+            }
+        });
+    </script>
+
+    <!-- ==========================================================================
+         FLOATING COPILOT CHAT WIDGET
+         ========================================================================== -->
+    <div class="copilot-chat-container">
+        <!-- Chat Window -->
+        <div class="copilot-chat-window" id="copilot-chat-window">
+            <div class="copilot-chat-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="position: relative;">
+                        <img src="assets/agents/chat-agent.png" alt="Copilot Avatar" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); object-fit: cover; object-position: center top;">
+                        <span class="chat-status-indicator"></span>
+                    </div>
+                    <div>
+                        <h4 style="font-family: var(--space); font-size: 13px; font-weight: 800; color: var(--text-primary); margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">ENTOMO COPILOT</h4>
+                        <span style="font-size: 10px; color: var(--accent-blue); font-weight: 600;">Active Now</span>
+                    </div>
+                </div>
+                <button class="copilot-chat-close" id="copilot-chat-close-btn">
+                    <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+                </button>
+            </div>
+            
+            <div class="copilot-chat-messages">
+                <div class="chat-bubble bot">
+                    Hello! I'm your Copilot. I can help you manage your compliance prerequisites, explore gig opportunities, or draft your goals. What would you like to do?
+                </div>
+            </div>
+            
+            <div class="copilot-chat-input-area">
+                <input type="text" placeholder="Ask me anything..." class="copilot-chat-input">
+                <button class="copilot-chat-send-btn">
+                    <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Chat Action Button -->
+        <button class="copilot-chat-fab" id="copilot-chat-fab" aria-label="Open chat">
+            <img src="assets/agents/chat-agent.png" alt="Copilot" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 12%;">
+            <span class="chat-fab-status-dot"></span>
+        </button>
+    </div>
+</body>
+
+</html>

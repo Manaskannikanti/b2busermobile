@@ -1,0 +1,574 @@
+/* ==========================================================================
+   ENTOMO MOBILE DASHBOARD SPECIFIC STYLESHEET
+   Highly polished overrides to transform desktop layout to premium mobile app.
+   ========================================================================== */
+
+/* Import all premium desktop styling, themes, animations and custom assets */
+@import url("style.css");
+
+/* 1. Global Viewport and Scroll Resets for Mobile */
+body {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    padding-bottom: 80px !important; /* Cushion space for bottom nav bar */
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 2. Header Mobile Optimization */
+.header {
+    height: 56px !important;
+    padding: 0 16px !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1000 !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--border) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+body.dark-theme .header {
+    background: rgba(18, 19, 26, 0.85) !important;
+}
+
+.logo-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.main-logo-img {
+    height: 20px !important;
+}
+
+.header-right {
+    gap: 8px !important;
+}
+
+.icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+}
+
+.notif-badge {
+    top: 4px !important;
+    right: 4px !important;
+    width: 14px !important;
+    height: 14px !important;
+    font-size: 8px !important;
+}
+
+.user-profile {
+    padding: 2px !important;
+    gap: 0 !important;
+}
+
+.avatar-wrap {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+/* Hide desktop user details in compact mobile header */
+.user-info, .user-profile svg {
+    display: none !important;
+}
+
+/* 3. Settings Gear Dropdown Positioning on Mobile */
+.settings-dropdown {
+    top: 48px !important;
+    bottom: auto !important;
+    right: 0 !important;
+    left: auto !important;
+    width: 180px !important;
+    border-radius: 12px !important;
+    box-shadow: var(--shadow-lg) !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    position: absolute !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(-8px) !important;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
+    z-index: 10001 !important;
+}
+
+.settings-dropdown.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+/* 4. App Container & Responsive Flex Direction Overrides */
+.app-container {
+    display: flex !important;
+    flex-direction: column !important; /* Stack columns vertically */
+    height: auto !important;
+    margin-top: 56px !important; /* Align directly beneath compact header */
+    width: 100% !important;
+}
+
+/* 5. Main Canvas Area */
+.main-content {
+    width: 100% !important;
+    padding: 20px 16px !important;
+    background-color: transparent !important;
+    overflow-y: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.greeting {
+    font-size: 13px !important;
+    margin-bottom: 4px !important;
+}
+
+.main-heading {
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 20px !important;
+    max-width: 100% !important;
+}
+
+/* Search Box mobile adjustment */
+.search-container {
+    margin-bottom: 24px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.search-input {
+    height: 52px !important;
+    padding: 0 60px 0 44px !important;
+    font-size: 15px !important;
+    border-radius: 26px !important;
+}
+
+.search-icon {
+    left: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.placeholder-rotator {
+    left: 44px !important;
+}
+
+.rotate-text {
+    font-size: 15px !important;
+}
+
+.search-shortcut {
+    display: none !important; /* Shortcuts don't exist on phone screens */
+}
+
+/* Search Dropdown mobile customization */
+.search-results {
+    border-radius: 16px !important;
+    padding: 16px !important;
+}
+
+.results-meta {
+    font-size: 12px !important;
+    margin-bottom: 12px !important;
+}
+
+.result-item {
+    padding: 10px 12px !important;
+}
+
+.result-item h4 {
+    font-size: 14px !important;
+}
+
+.result-item p {
+    font-size: 11px !important;
+}
+
+.hero-separator {
+    height: 1px !important;
+    margin-bottom: 24px !important;
+}
+
+/* ==========================================================================
+   AESTHETIC SLIDING TAB SYSTEM
+   ========================================================================== */
+.tab-bar-container {
+    margin-bottom: 20px !important;
+    width: 100% !important;
+}
+
+.tab-bar {
+    position: relative !important;
+    display: flex !important;
+    background: rgba(0, 0, 0, 0.04) !important;
+    border-radius: 20px !important;
+    padding: 4px !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    width: 100% !important;
+}
+
+body.dark-theme .tab-bar {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.tab-btn {
+    flex: 1 !important;
+    position: relative !important;
+    z-index: 2 !important;
+    border: none !important;
+    background: none !important;
+    padding: 8px 6px !important;
+    font-family: var(--manrope) !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: var(--text-secondary) !important;
+    border-radius: 16px !important;
+    cursor: pointer !important;
+    transition: color 0.25s ease !important;
+    outline: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+}
+
+.tab-btn.active {
+    color: var(--text-primary) !important;
+}
+
+body.dark-theme .tab-btn.active {
+    color: #FFFFFF !important;
+}
+
+.tab-badge {
+    background: var(--accent-purple) !important;
+    color: #FFFFFF !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    padding: 2px 6px !important;
+    border-radius: 10px !important;
+    display: inline-block !important;
+}
+
+/* Sliding active pill indicator background */
+.tab-indicator {
+    position: absolute !important;
+    top: 4px !important;
+    bottom: 4px !important;
+    left: 4px;
+    z-index: 1 !important;
+    background: #FFFFFF !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.dark-theme .tab-indicator {
+    background: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Tab Panels Visibility and Keyframe Fade Slide transitions */
+.tab-panel {
+    display: none !important;
+    opacity: 0;
+    transform: translateY(12px);
+    width: 100% !important;
+}
+
+@keyframes tabFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-panel.active {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    animation: tabFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+/* Tab 1: For You - Vertical Premium Cards Stack */
+#tab-for-you .premium-card {
+    width: 100% !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 18px !important;
+    min-height: auto !important;
+    border-radius: 18px !important;
+    scroll-snap-align: none !important;
+}
+
+#tab-for-you .premium-card .card-tag {
+    font-size: 9.5px !important;
+    margin-bottom: 12px !important;
+}
+
+#tab-for-you .premium-card .pc-body {
+    margin-bottom: 16px !important;
+}
+
+.agent-card-avatar {
+    width: 36px !important;
+    height: 36px !important;
+}
+
+/* Tab 2: To Do - Beautiful Vertical Checklist Feed */
+#tab-to-do .todo-card {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-sm) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    transition: transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+#tab-to-do .todo-card:active {
+    transform: scale(0.98) !important;
+}
+
+#tab-to-do .todo-card .card-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+#tab-to-do .todo-card .card-content {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    color: var(--text-primary) !important;
+    margin: 0 !important;
+}
+
+#tab-to-do .todo-card .card-action-btn {
+    width: 100% !important;
+    height: 38px !important;
+    padding: 0 12px !important;
+    border-radius: 10px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    margin-top: 4px !important;
+}
+
+/* Tab 3: My Space - Standard sidebar widgets stacked vertically */
+#tab-my-space .widget {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+}
+
+#tab-my-space .widget-header h3 {
+    font-size: 11.5px !important;
+    letter-spacing: 0.8px !important;
+}
+
+#tab-my-space .card-action-btn {
+    width: 100% !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    font-size: 11.5px !important;
+}
+
+/* Leave & Attendance mobile overrides */
+.pc-hero-number .num {
+    font-size: 40px !important;
+}
+
+.pc-timeline {
+    margin-top: 14px !important;
+    gap: 8px !important;
+}
+
+.pc-tl-dot::after {
+    height: 20px !important;
+}
+
+/* Pay Benefits Adaptation */
+.financial-stub {
+    gap: 12px !important;
+    padding: 4px 0 !important;
+}
+
+.stub-amount {
+    font-size: 20px !important;
+}
+
+/* Performance Score Gauge adjustments */
+.perf-value {
+    font-size: 36px !important;
+}
+
+/* Health Grid inside My Space Canvas */
+.health-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+.health-grid .widget.small {
+    padding: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 12px !important;
+}
+
+.health-grid .widget.small .small-label {
+    font-size: 9px !important;
+    letter-spacing: 0.8px !important;
+    margin-bottom: 2px !important;
+}
+
+.circular-progress {
+    width: 52px !important;
+    height: 52px !important;
+}
+
+.progress-text {
+    font-size: 11.5px !important;
+}
+
+.bar-chart {
+    height: 48px !important;
+    gap: 3.5px !important;
+}
+
+.bar {
+    width: 6px !important;
+}
+
+/* ==========================================================================
+   BOTTOM TAB NAVIGATION DOCK
+   ========================================================================== */
+.sidebar {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important; /* Force bottom position override */
+    width: 100% !important; /* Span full screen width */
+    height: 56px !important;
+    background: rgba(var(--bg-sidebar), 0.95) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid var(--border) !important;
+    border-right: none !important;
+    display: flex !important;
+    flex-direction: row !important; /* Dock items horizontally */
+    align-items: center !important;
+    justify-content: space-around !important;
+    padding: 0 4px !important;
+    z-index: 999;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.dark-theme .sidebar {
+    background: rgba(18, 19, 26, 0.95) !important;
+}
+
+.sidebar-group {
+    display: contents !important; /* Stretch buttons across full flex sidebar */
+}
+
+.nav-btn {
+    flex: 1 !important;
+    height: 48px !important;
+    width: auto !important;
+    background: transparent !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--text-secondary) !important;
+    padding: 0 !important;
+    transition: transform 0.15s, color 0.15s !important;
+}
+
+.nav-btn:active {
+    transform: scale(0.92) !important;
+}
+
+.nav-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.nav-btn.active {
+    background: transparent !important;
+    color: var(--accent-purple) !important;
+}
+
+.nav-btn.active svg {
+    stroke: var(--accent-purple) !important;
+}
+
+.nav-btn--workwise img {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+/* Hide secondary buttons to avoid dock clutter */
+.nav-btn[aria-label="Share"],
+.nav-btn[aria-label="Security"],
+.nav-btn[aria-label="Info"],
+.nav-btn[aria-label="Location"] {
+    display: none !important;
+}
+
+/* Copilot Chat window offsets to clear bottom bar */
+.copilot-chat-container {
+    bottom: 72px !important;
+    right: 16px !important;
+}
+
+.copilot-chat-fab {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+.copilot-chat-window {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 70vh !important; /* Native bottom-sheet style height */
+    max-height: 70vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(100%) !important; /* Hide below viewport */
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    border: 1px solid var(--border) !important;
+    border-bottom: none !important;
+    z-index: 10001 !important;
+}
+
+.copilot-chat-window.active {
+    transform: translateY(0) !important; /* Slide up bottom sheet drawer */
+}
